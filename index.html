@@ -293,11 +293,12 @@ const FBC={apiKey:'AIzaSyD3hT273CawvQGlKMSHNbvhKzlqh9V_F2k',authDomain:'minigame
 const FC=['#ff5470','#ffe23d','#5ee8ff','#ffa22e'],BS=['intro','walk','aim','fan','leap'],MD=['play','gameover','transition','win'],CC='ABCDEFGHJKMNPQRSTUVWXYZ23456789';
 function plUi(){const v=document.querySelector('input[name=pl]:checked').value,on=v==='3';$('olbox').hidden=!on;$('go').hidden=on;const two=v==='2';$('lb2').hidden=!two;$('pname-in2').hidden=!two;$('lb1').textContent=two?'Tên người chơi 1':'Tên của bạn';}
 function olSay(t,big){$('olmsg').textContent=t||'';$('olcodebig').textContent=big||'';}
-function olReset(){olSay('','');$('olcreate').disabled=false;$('oljoin').disabled=false;}
+function olLock(on){const c=$('olcode'),l=document.querySelector('label[for=olcode]');c.disabled=on;if(on)c.value='';[c,$('oljoin'),l].forEach(e=>{if(e){e.style.opacity=on?'.4':'';e.style.cursor=on?'not-allowed':'';}});}
+function olReset(){olSay('','');$('olcreate').disabled=false;$('oljoin').disabled=false;olLock(false);}
 async function fbInit(){if(!window.firebase)throw new Error('nofb');if(!firebase.apps.length)firebase.initializeApp(FBC);const auth=firebase.auth();FBd=firebase.database();let u=auth.currentUser;if(!u)u=await new Promise(r=>{const off=auth.onAuthStateChanged(x=>{off();r(x);});});if(!u)u=(await auth.signInAnonymously()).user;FBuid=u.uid;}
 function olErr(e){const c=(e&&(e.code||e.message))||'';netLeave();olReset();olSay(/operation-not-allowed|admin-restricted/.test(c)?'Firebase chưa bật đăng nhập Ẩn danh.':/PERMISSION_DENIED|permission/i.test(c)?'Firebase từ chối quyền. Hãy dán Rules mới (nhánh na).':c==='nofb'?'Không tải được Firebase. Kiểm tra mạng.':'Không kết nối được. Kiểm tra mạng rồi thử lại.');}
 function netLeave(){const N=NET;if(!N)return;NET=null;twoP=false;try{N.rr&&N.rr.off();N.inref&&N.inref.off();N.stref&&N.stref.off();N.me.onDisconnect().cancel();N.me.remove();}catch(e){}}
-async function olCreate(){const nm=$('pname-in').value.trim()||'Người chơi 1';$('olcreate').disabled=true;$('oljoin').disabled=true;olSay('Đang tạo phòng…');
+async function olCreate(){const nm=$('pname-in').value.trim()||'Người chơi 1';$('olcreate').disabled=true;$('oljoin').disabled=true;olLock(true);olSay('Đang tạo phòng…');
 try{await fbInit();netLeave();for(let i=0;i<8;i++){let code='';for(let j=0;j<5;j++)code+=CC[Math.floor(Math.random()*CC.length)];const rr=FBd.ref('na/rooms/'+code);if((await rr.once('value')).exists())continue;
 playerName=nm;names=[nm,'Người chơi 2'];diffKey=document.querySelector('input[name=df]:checked').value;
 NET={role:'host',code,me:rr.child(FBuid),started:false,jc:null,sc:null,t:0};await NET.me.set({role:'host',nm,go:firebase.database.ServerValue.TIMESTAMP});NET.me.onDisconnect().remove();watch();olSay('Gửi mã này cho bạn. Đang chờ người chơi 2…',code);return;}
