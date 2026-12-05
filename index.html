@@ -355,11 +355,11 @@ function fbInit(){
 function fbErr(e){var c=(e&&(e.code||e.message))||'';
   if(c==='load')return 'Không tải được dịch vụ online. Hãy kiểm tra kết nối mạng.';
   if(/operation-not-allowed|admin-restricted/.test(c))return 'Firebase chưa bật đăng nhập Ẩn danh (Authentication > Sign-in method > Anonymous).';
-  if(/PERMISSION_DENIED|permission/i.test(c))return 'Firebase từ chối quyền truy cập. Hãy kiểm tra Rules của nhánh nv (nv/rooms).';
+  if(/PERMISSION_DENIED|permission/i.test(c))return 'Firebase từ chối quyền truy cập. Hãy kiểm tra Rules của nhánh ns (ns/rooms).';
   return 'Không kết nối được phòng chơi. Hãy kiểm tra mạng rồi thử lại.';}
 function fbChannel(code){
   return new Promise(function(resolve,reject){
-    var ref=FB.db.ref('nv/rooms/'+ROOM_PREFIX+code),meRef=ref.child(FB.uid),connRef=FB.db.ref('.info/connected');
+    var ref=FB.db.ref('ns/rooms/'+ROOM_PREFIX+code),meRef=ref.child(FB.uid),connRef=FB.db.ref('.info/connected');
     var mine={},peers=[],cbs=[],closed=false,first=true,armed=false;
     var timer=setTimeout(function(){if(first){first=false;ref.off('value',vh);reject(new Error('timeout'))}},9000);
     function emit(){cbs.slice().forEach(function(f){try{f()}catch(e){}})}
