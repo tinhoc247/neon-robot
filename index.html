@@ -9,6 +9,37 @@
 *{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at top,#183b76,#08142e 65%);font-family:system-ui,-apple-system,Segoe UI,sans-serif;color:var(--text);display:flex;justify-content:center;padding:22px}
 .app{width:min(1100px,100%)}header{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:14px}h1{margin:0;font-size:clamp(24px,4vw,38px);letter-spacing:.4px}.sub{color:var(--muted);font-size:14px;margin-top:4px}.tag{border:1px solid #4172a5;border-radius:999px;padding:7px 12px;color:#9ff7f0;font-size:12px;font-weight:700}
 .frame{border:1px solid #31517b;border-radius:18px;overflow:hidden;box-shadow:0 18px 55px #0008;background:#0a1734}.hud{display:flex;justify-content:space-between;gap:9px;flex-wrap:wrap;padding:11px 14px;background:#10234a;font-weight:700;font-size:14px}.hud span{white-space:nowrap}canvas{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#102a63;outline:none;touch-action:manipulation}.lower{padding:12px 14px;background:#10234a;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.status{font-size:14px;color:#eaf8ff}.score{font-size:14px;color:#ffe66b;font-weight:800}.tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:14px 0}.key{display:inline-flex;align-items:center;justify-content:center;min-width:32px;padding:5px 9px;background:#14294b;border:1px solid #436080;border-radius:7px;font-size:12px;font-weight:800}.hint{color:var(--muted);font-size:13px}select{background:#14294b;color:#edf7ff;border:1px solid #436080;border-radius:7px;padding:6px;font:inherit}button{border:0;border-radius:10px;padding:10px 16px;background:#087bc4;color:#fff;font-weight:800;cursor:pointer}button:hover{filter:brightness(1.12)}button:focus-visible{outline:3px solid #b7f8ff;outline-offset:2px}.message{padding:12px 14px;border:1px solid #31517b;border-radius:12px;background:#10234a;font-size:14px;line-height:1.5}.legend{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin-top:12px}.legend div{padding:10px;border:1px solid #28476c;border-radius:10px;background:#0d1e3c;font-size:13px}.legend b{display:block;margin-bottom:3px}.legend small{color:var(--muted)}footer{margin-top:14px;color:var(--muted);font-size:12px;line-height:1.6}@media(max-width:650px){body{padding:10px}.legend{grid-template-columns:repeat(2,1fr)}.hud{font-size:12px}.lower{align-items:flex-start}}
+
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@600;700;900&display=swap');
+#lobby{position:fixed;inset:0;z-index:50;align-items:center;justify-content:center;padding:16px;background:rgba(3,8,22,.78);backdrop-filter:blur(4px)}
+.lcard{position:relative;width:min(460px,100%);max-height:100%;overflow:auto;background:#070b24;border:1px solid #2b4380;border-radius:24px;padding:22px 18px 18px;display:flex;flex-direction:column;gap:14px;box-shadow:0 0 60px rgba(40,110,255,.25);font-family:'Orbitron',system-ui,sans-serif}
+.lcard h2{margin:0;text-align:center;font-size:28px;font-weight:700;letter-spacing:.06em;color:#fff}
+.linfo{position:absolute;top:14px;right:14px;width:34px;height:34px;padding:0;border-radius:50%;background:transparent;border:1px solid #29d6ee;color:#29d6ee;font:italic 700 17px Georgia,serif;display:grid;place-items:center}
+.lhint{margin:0;font:600 13px/1.5 system-ui,sans-serif;color:#9fb3dd;text-align:center}
+.lblock{display:flex;flex-direction:column;gap:10px;border:1px solid #243a74;border-radius:16px;padding:14px}
+.lblock>b{font-size:13px;letter-spacing:.2em;color:#8fa8f0;font-weight:700}
+.lbtn{font-family:inherit;font-weight:700;font-size:15px;letter-spacing:.14em;text-transform:uppercase;border-radius:14px;padding:15px 16px;cursor:pointer;border:1px solid transparent;color:#fff;background:transparent}
+.lbtn.primary{background:linear-gradient(90deg,#22e5ff,#5b86ff);color:#071230}
+.lbtn.outline{border-color:#4a7dff;color:#fff;padding:0 16px;white-space:nowrap}
+.lbtn.ghost{border-color:#243a74;color:#9fb3dd}
+.lbtn:disabled{opacity:.4;cursor:not-allowed}
+.lbtn:hover:not(:disabled){filter:brightness(1.12)}
+.lfield{display:flex;gap:10px}
+.lfield input{flex:1;min-width:0;font-family:inherit;font-size:22px;font-weight:700;letter-spacing:.4em;text-transform:uppercase;text-align:center;color:#fff;background:#171d38;border:1px solid #243a74;border-radius:14px;padding:14px 8px}
+.lfield input::placeholder{color:#6b7288}
+#codeShow{font-size:38px;font-weight:900;letter-spacing:.3em;text-align:center;color:#29d6ee;text-shadow:0 0 18px rgba(41,214,238,.6);user-select:text}
+.lstatus{min-height:20px;text-align:center;font:600 15px system-ui,sans-serif;color:#9ff7f0}
+
+#menu{position:fixed;inset:0;z-index:60;align-items:center;justify-content:center;padding:16px;background:rgba(3,8,22,.86);backdrop-filter:blur(4px)}
+.lopt{display:flex;align-items:center;justify-content:space-between;gap:10px;font:600 14px system-ui,sans-serif;color:#cfe0ff}
+.lopt select{flex:1;max-width:62%;background:#171d38;color:#fff;border:1px solid #243a74;border-radius:10px;padding:9px;font:inherit}
+.tools.compact{margin:10px 0;display:flex;align-items:center;gap:10px;flex-wrap:wrap}.tools.compact .hint{font-size:12px}.tbtns{margin-left:auto;display:flex;gap:8px}
+button.sm{padding:7px 12px;font-size:13px;border-radius:8px}
+.message{padding:8px 12px!important;font-size:13px!important;margin-bottom:8px}
+details.lg{margin-top:8px;border:1px solid #31517b;border-radius:12px;background:#0d1d3d}
+details.lg summary{cursor:pointer;padding:8px 12px;font-size:13px;color:#b6c8df;font-weight:700}
+details.lg .legend{margin:0;padding:0 10px 10px}
+header{margin-bottom:8px!important}
 </style>
 </head>
 <body>
@@ -19,12 +50,47 @@
  <canvas id="game" width="960" height="540" tabindex="0" aria-label="Neon School Adventure. Dùng phím mũi tên để di chuyển, Space để nhảy và X hoặc Z để bắn."></canvas>
  <div class="lower"><span class="status" id="status">🚀 Sẵn sàng phiêu lưu!</span><span class="score" id="score">🏆 0 điểm</span></div>
 </section>
-<div class="tools"><span class="key">←</span><span class="key">→</span><span class="hint">Di chuyển</span><span class="key">SPACE</span><span class="hint">Nhảy (bấm 2 lần: nhảy đôi)</span><span class="key">X / Z</span><span class="hint">Bắn năng lượng</span><span class="key">C</span><span class="hint">Chơi tiếp màn đang thua</span><span class="key">R</span><span class="hint">Chơi lại</span><label class="hint">Độ khó <select id="diff"><option value="easy">Dễ</option><option value="normal" selected>Thường</option><option value="hard">Khó</option><option value="insane">Ác mộng</option></select></label><label class="hint">Bắt đầu từ <select id="start"><option value="0">Màn 1</option><option value="1">Màn 2</option><option value="2">Màn 3</option><option value="3">Màn 4</option><option value="4">Màn 5</option><option value="5">Boss 1 (giải cứu tiên nữ)</option><option value="6">Màn 7 Rừng huỳnh quang</option><option value="7">Màn 8 Hầm pháp sư</option><option value="8">Boss 2 (giải cứu pháp sư)</option><option value="9">Màn 10 Lâu đài Robot</option><option value="10">Boss cuối</option></select></label><label class="hint">Số người chơi <select id="pc"><option value="1" selected>1 người</option><option value="2">2 người (co-op)</option></select></label><button id="restart" style="margin-left:auto">↻ Chơi lại</button></div>
+<div class="tools compact"><span class="hint">← → / A D di chuyển • Space nhảy (2 lần: nhảy đôi) • X / Z bắn • R chơi lại • C chơi tiếp màn thua</span><span class="tbtns"><button id="btnMenu" type="button" class="sm">☰ Menu</button><button id="restart" type="button" class="sm">↻ Chơi lại</button></span></div>
+<select id="pc" hidden><option value="1" selected>1</option><option value="2">2</option><option value="3">3</option></select>
 <div class="message" id="coopinfo" style="display:none;margin-bottom:10px">👥 <b>Chế độ 2 người:</b> <b>P1</b> (xanh dương): A/D di chuyển • W hoặc Space nhảy (bấm 2 lần: nhảy đôi) • F/G bắn. <b>P2</b> (hồng): ←/→ di chuyển • ↑ nhảy • Enter, / hoặc L bắn. Đạn dùng chung, mỗi người có mạng riêng — <b>một trong hai hết mạng là cả đội thua</b> (nhấn R chơi lại). Cả hai phải tới cổng trường để qua màn.</div>
 <div class="message" id="message">🎯 Nhiệm vụ: Nhặt khẩu súng màu xanh, thu thập ít nhất 2 ngôi sao và tìm cổng trường. Nhấn X hoặc Z để bắn robot sau khi đã có súng.</div>
-<div class="legend"><div>⭐ <b>Ngôi sao</b><small>+50 điểm mỗi ngôi sao</small></div><div>🔫 <b>Súng năng lượng</b><small>Nhặt để nhận 8 viên đạn</small></div><div>🤖 <b>Robot</b><small>Bắn để vô hiệu hóa</small></div><div>🔋 <b>Pin năng lượng</b><small>+4 viên đạn mỗi pin</small></div><div>💂 <b>Lính bắn trả</b><small>Nháy đỏ trước khi bắn, cần 2 phát để hạ</small></div><div>🛸 <b>Drone</b><small>Bay lượn và thả bom</small></div><div>🚩 <b>Điểm lưu</b><small>Hồi sinh tại giữa màn</small></div><div>👾 <b>Boss Robot Tím</b><small>3 giai đoạn, nhảy qua sóng chấn động</small></div><div>🔴 <b>Boss Robot Đỏ</b><small>Mưa lửa rơi từ trên trời, máu trâu hơn</small></div><div>👑 <b>Chúa Tể Robot</b><small>Boss cuối: nhanh, nhiều đạn, gọi drone</small></div><div>🧚 <b>Tiên nữ</b><small>Giải cứu: nhảy 3 lần, +2 mạng, tự hồi đạn</small></div><div>🧙 <b>Pháp sư</b><small>Giải cứu: khiên phép chặn 1 đòn + đạn xuyên</small></div><div>💖 <b>Trái tim</b><small>+1 mạng</small></div></div>
-<footer>Mẹo: Nhấp vào khung trò chơi để kích hoạt bàn phím. Có thể giữ X hoặc Z để bắn liên tục khi còn đạn. Nhảy qua bẫy gai và tia laser — chúng không thể bị bắn hạ.</footer>
+<details class="lg"><summary>📖 Chú thích vật phẩm &amp; kẻ địch</summary><div class="legend"><div>⭐ <b>Ngôi sao</b><small>+50 điểm mỗi ngôi sao</small></div><div>🔫 <b>Súng năng lượng</b><small>Nhặt để nhận 8 viên đạn</small></div><div>🤖 <b>Robot</b><small>Bắn để vô hiệu hóa</small></div><div>🔋 <b>Pin năng lượng</b><small>+4 viên đạn mỗi pin</small></div><div>💂 <b>Lính bắn trả</b><small>Nháy đỏ trước khi bắn, cần 2 phát để hạ</small></div><div>🛸 <b>Drone</b><small>Bay lượn và thả bom</small></div><div>🚩 <b>Điểm lưu</b><small>Hồi sinh tại giữa màn</small></div><div>👾 <b>Boss Robot Tím</b><small>3 giai đoạn, nhảy qua sóng chấn động</small></div><div>🔴 <b>Boss Robot Đỏ</b><small>Mưa lửa rơi từ trên trời, máu trâu hơn</small></div><div>👑 <b>Chúa Tể Robot</b><small>Boss cuối: nhanh, nhiều đạn, gọi drone</small></div><div>🧚 <b>Tiên nữ</b><small>Giải cứu: nhảy 3 lần, +2 mạng, tự hồi đạn</small></div><div>🧙 <b>Pháp sư</b><small>Giải cứu: khiên phép chặn 1 đòn + đạn xuyên</small></div><div>💖 <b>Trái tim</b><small>+1 mạng</small></div></div>
+</details>
 </main>
+<div id="menu" role="dialog" aria-modal="true" aria-labelledby="menuTitle" style="display:flex">
+ <div class="lcard">
+  <h2 id="menuTitle">Neon School Adventure</h2>
+  <p class="lhint" style="display:block">Phiêu lưu qua 11 màn chơi và 3 trận Boss</p>
+  <div class="lblock"><b>CHỌN CHẾ ĐỘ</b>
+   <button class="lbtn primary" id="btnM1" type="button">1 người</button>
+   <button class="lbtn outline" id="btnM2" type="button" style="padding:15px 16px">2 người · cùng máy</button>
+   <button class="lbtn outline" id="btnM3" type="button" style="padding:15px 16px">2 người · online (nhập mã)</button>
+  </div>
+  <div class="lblock"><b>TÙY CHỌN</b>
+   <label class="lopt">Độ khó <select id="diff"><option value="easy">Dễ</option><option value="normal" selected>Thường</option><option value="hard">Khó</option><option value="insane">Ác mộng</option></select></label>
+   <label class="lopt" style="display:none"><select id="start"><option value="0">Màn 1</option><option value="1">Màn 2</option><option value="2">Màn 3</option><option value="3">Màn 4</option><option value="4">Màn 5</option><option value="5">Boss 1 (giải cứu tiên nữ)</option><option value="6">Màn 7 Rừng huỳnh quang</option><option value="7">Màn 8 Hầm pháp sư</option><option value="8">Boss 2 (giải cứu pháp sư)</option><option value="9">Màn 10 Lâu đài Robot</option><option value="10">Boss cuối</option></select></label>
+  </div>
+ </div>
+</div>
+<div id="lobby" role="dialog" aria-modal="true" aria-labelledby="lobbyTitle" style="display:none">
+ <div class="lcard">
+  <button type="button" class="linfo" id="btnInfo" aria-label="Hướng dẫn" aria-expanded="false">i</button>
+  <h2 id="lobbyTitle">Phòng chờ</h2>
+  <p class="lhint" id="lobbyHint" hidden>Cả hai người mở game (cần có mạng). Một người tạo mã mời rồi gửi cho người kia, người kia nhập mã để vào cùng phòng. Chủ phòng bấm Bắt đầu (độ khó và màn bắt đầu theo máy chủ phòng). Một trong hai hết mạng là cả đội thua.</p>
+  <div class="lblock">
+   <b>TẠO PHÒNG</b>
+   <button class="lbtn primary" id="btnCreate" type="button">Tạo mã mời</button>
+   <div id="codeWrap" style="display:none"><div id="codeShow" aria-live="polite"></div><button class="lbtn ghost" id="btnCopy" type="button" style="width:100%;margin-top:8px">Sao chép mã</button></div>
+   <button class="lbtn primary" id="btnStartDuo" type="button" style="display:none" disabled>Bắt đầu</button>
+  </div>
+  <div class="lblock" id="joinBlock">
+   <b>NHẬP MÃ MỜI</b>
+   <div class="lfield"><input id="codeIn" maxlength="5" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="XXXXX" aria-label="Mã mời"><button class="lbtn outline" id="btnJoin" type="button">Vào</button></div>
+  </div>
+  <div class="lstatus" id="lobbyStatus" role="status"></div>
+  <button class="lbtn ghost" id="btnLobbyBack" type="button">Quay lại</button>
+ </div>
+</div>
 <script>
 (()=>{
 'use strict';
@@ -185,7 +251,7 @@ ctx.restore();
 const w=420;rounded(270,22,w,20,8,'rgba(8,6,25,.75)');if(b.hp>0)rounded(274,26,(w-8)*b.hp/b.max,12,5,rage?'#ff4b6e':'#c264ff');ctx.fillStyle='#fff';ctx.textAlign='center';ctx.font='bold 14px sans-serif';ctx.fillText('👾 '+C.name+'  •  Giai đoạn '+b.phase,480,60);}
 function drawShots(){shots.forEach(s=>{ctx.shadowColor=power.pierce?'#c86bff':'#4fffff';ctx.shadowBlur=18;ctx.fillStyle=power.pierce?'#f0dcff':'#c5ffff';ctx.beginPath();ctx.arc(s.x-camera,s.y,7,0,7);ctx.fill();ctx.shadowBlur=0;});}
 function overlay(title,sub){ctx.fillStyle='rgba(4,12,40,.82)';ctx.fillRect(0,0,W,H);ctx.textAlign='center';ctx.fillStyle='#ffeb67';ctx.font='bold 44px sans-serif';ctx.fillText(title,W/2,225);ctx.fillStyle='white';ctx.font='bold 20px sans-serif';ctx.fillText(sub,W/2,276);ctx.font='17px sans-serif';ctx.fillText('Nhấn R để chơi lại',W/2,325);}
-function draw(){ctx.clearRect(0,0,W,H);background();drawWorld();robots.forEach(drawRobot);drawCage();drawEnemies();drawShots();drawCompanions();players.forEach(drawPlayer);drawShield();if(mode==='gameover')overlay('HẾT LƯỢT!',twoP?'Một người chơi đã hết mạng — cả đội thua!':'Nhấn C để chơi tiếp màn này');if(mode==='transition')overlay(transTitle,transSub);if(mode==='win')overlay('🏆 CHIẾN THẮNG!','Bạn đã cứu cả vương quốc! Tổng điểm: '+score);}
+function draw(){ctx.clearRect(0,0,W,H);background();drawWorld();robots.forEach(drawRobot);drawCage();drawEnemies();drawShots();drawCompanions();players.forEach(drawPlayer);drawShield();if(mode==='gameover')overlay('HẾT LƯỢT!',twoP?('Một người chơi đã hết mạng — cả đội thua!'+(Net.started?(Net.role==='host'?' Nhấn R để chơi lại.':' Chờ chủ phòng nhấn R.'):'')):'Nhấn C để chơi tiếp màn này');if(mode==='transition')overlay(transTitle,transSub);if(mode==='wait'&&!menuOpen)overlay('🌐 CHƠI ONLINE','Tạo phòng hoặc nhập mã phòng bên dưới để chơi cùng bạn');if(mode==='left')overlay('Đồng đội đã rời phòng','Chọn lại chế độ chơi để tiếp tục');if(mode==='win')overlay('🏆 CHIẾN THẮNG!','Bạn đã cứu cả vương quốc! Tổng điểm: '+score);}
 function drawFairy(cx,cy,t,sc=1){const INK='#3a2318';ctx.save();ctx.translate(cx,cy+Math.sin(t*3)*3);ctx.scale(sc,sc);ctx.lineJoin='round';ctx.lineCap='round';
 const f=Math.sin(t*10)*.3,ell=(x,y,rx,ry,c,lw=1.8)=>{ctx.beginPath();ctx.ellipse(x,y,rx,ry,0,0,7);ctx.fillStyle=c;ctx.fill();if(lw){ctx.strokeStyle=INK;ctx.lineWidth=lw;ctx.stroke();}};
 for(const d of[-1,1]){ctx.save();ctx.translate(0,-50);ctx.scale(d,1);ctx.rotate(-.45-f*.4);ctx.beginPath();ctx.ellipse(22,-8,26,11,0,0,7);ctx.fillStyle='rgba(255,170,240,.8)';ctx.fill();ctx.strokeStyle='#a24fd0';ctx.lineWidth=1.6;ctx.stroke();ctx.beginPath();ctx.ellipse(15,8,17,8,0,0,7);ctx.fillStyle='rgba(140,210,255,.8)';ctx.fill();ctx.stroke();ctx.restore();}
@@ -224,7 +290,7 @@ function bossDown(){foe=[];waves=[];drones=[];const L=levels[li];if(L.rescue&&ca
 function freeCaptive(){const type=cage.type;cage=null;score+=500;foe=[];waves=[];if(type==='fairy'){power.wings=true;players.forEach(q=>q.lives=Math.min(q.lives+2,9));transTitle='🧚 GIẢI CỨU TIÊN NỮ!';transSub='Nhận Cánh tiên: nhảy 3 lần • +2 mạng • tự hồi đạn';say('🧚 Tiên nữ đã được cứu! Bạn nhận Cánh tiên: nhảy thêm 1 lần trên không (tổng 3 lần), +2 mạng, tự hồi đạn.');}
 else{power.shield=true;power.pierce=true;players.forEach(q=>{q.sr=true;q.lives=Math.min(q.lives+1,9);});transTitle='🧙 GIẢI CỨU PHÁP SƯ!';transSub='Nhận Khiên phép & Đạn xuyên • +1 mạng';say('🧙 Pháp sư đã được cứu! Khiên phép chặn 1 đòn (hồi sau 12s) và đạn xuyên qua nhiều kẻ địch.');}
 updateHud();mode='transition';transitionTimer=2;}
-function fire(p){if(!hasGun){say('🔫 Chưa có súng! Hãy đi đến biểu tượng GUN màu xanh để nhặt.');return;}if(ammo<=0){say('🔋 Hết đạn! Hãy tìm pin năng lượng.');return;}shots.push({x:p.x+17+p.face*29,y:p.y+26,vx:p.face*12,life:90,hit:new Set()});ammo--;p.shT=.32;updateHud();$('status').textContent='⚡ Đang bắn!';}
+function fire(p){if(!hasGun){say('🔫 Chưa có súng! Hãy đi đến biểu tượng GUN màu xanh để nhặt.');return;}if(ammo<=0){say('🔋 Hết đạn! Hãy tìm pin năng lượng.');return;}shots.push({x:p.x+17+p.face*29,y:p.y+26,vx:p.face*12,life:90,hit:new Set()});ammo--;p.shT=.32;if(Net.started&&!p.remote)sendShot(p);updateHud();$('status').textContent='⚡ Đang bắn!';}
 function loseLife(p){p.lives--;updateHud();if(p.lives<=0){mode='gameover';$('status').textContent='💫 Hết mạng';say(twoP?'💀 P'+(p.id+1)+' đã hết mạng! Cả đội thua — nhấn R để chơi lại.':'Hết lượt! Nhấn C để chơi tiếp màn này, hoặc R để chơi lại.');return;}
 if(twoP){const q=players[1-p.id];p.x=q.x;p.y=Math.max(40,q.y-40);p.vx=0;p.vy=0;p.ground=false;p.inv=2.2;foe=[];waves=[];say('💡 P'+(p.id+1)+' mất 1 mạng! Còn '+p.lives+' mạng — hồi sinh cạnh đồng đội.');return;}
 p.x=checkpoint&&checkpoint.on?checkpoint.x:55;p.y=427;p.vx=0;p.vy=0;p.ground=false;camera=Math.max(0,Math.min(levels[li].world-W,p.x-W*.35));p.inv=2.2;shots=[];foe=[];waves=[];if(boss){boss.x=720;boss.y=325;boss.state='walk';boss.charge=false;boss.timer=1.8;}say('💡 Bạn mất 1 mạng! Còn '+p.lives+' mạng.');}
@@ -241,16 +307,16 @@ const want=p.sq||dn(K.shoot);p.sq=false;if(want&&p.shT<=0)fire(p);return true;}
 function interact(p){const cx=p.x+17,gun=levels[li].gun;
 if(!hasGun&&Math.hypot(cx-gun[0],p.y+24-gun[1])<46){hasGun=true;ammo+=8;updateHud();say(twoP?'🔫 ĐÃ NHẶT SÚNG! P1 bắn bằng F/G, P2 bắn bằng Enter hoặc /. Đạn dùng chung: 8 viên.':'🔫 ĐÃ NHẶT SÚNG! Bấm X hoặc Z để bắn robot. Bạn có 8 viên đạn.');}
 batteries.forEach(b=>{if(!b.got&&Math.hypot(cx-b.x,p.y+24-b.y)<36){b.got=true;ammo+=4;updateHud();say('🔋 Nhặt pin thành công! +4 viên đạn.');}});
-hearts.forEach(h=>{if(!h.got&&Math.hypot(cx-h.x,p.y+24-h.y)<34){h.got=true;p.lives=Math.min(p.lives+1,9);updateHud();say('💖 '+(twoP?'P'+(p.id+1)+' ':'')+'+1 mạng!');}});
+hearts.forEach(h=>{if(!h.got&&Math.hypot(cx-h.x,p.y+24-h.y)<34){h.got=true;if(!p.remote)p.lives=Math.min(p.lives+1,9);updateHud();say('💖 '+(twoP?'P'+(p.id+1)+' ':'')+'+1 mạng!');}});
 stars.forEach(s=>{if(!s.got&&Math.hypot(cx-s.x,p.y+22-s.y)<30){s.got=true;score+=50;updateHud();say('⭐ Nhặt được ngôi sao! +50 điểm');}});
 if(cage&&!cage.locked&&Math.abs(cx-cage.x)<70){freeCaptive();return;}
 if(mode!=='play')return;
 if(checkpoint&&!checkpoint.on&&p.x>=checkpoint.x){checkpoint.on=true;say('🚩 Đã lưu điểm hồi sinh!');}
-if(p.inv<=0){if(hurt(p)||spikes.some(s=>overlap(p,s))||lasers.some(b=>overlap(p,b))||robots.some(e=>e.alive&&overlap(p,{x:e.x,y:e.y,w:40,h:40}))){takeHit(p);return;}}
-if(!levels[li].boss){p.atGate=p.x>levels[li].world-120;if(p.atGate){const count=stars.filter(s=>s.got).length;if(count<2){p.x=levels[li].world-145;p.atGate=false;say(`🔒 Cổng khóa! Cần 2 ngôi sao. Hiện có ${count}.`);}}}}
+if(!p.remote&&p.inv<=0){if(hurt(p)||spikes.some(s=>overlap(p,s))||lasers.some(b=>overlap(p,b))||robots.some(e=>e.alive&&overlap(p,{x:e.x,y:e.y,w:40,h:40}))){takeHit(p);return;}}
+if(!levels[li].boss&&!p.remote){p.atGate=p.x>levels[li].world-120;if(p.atGate){const count=stars.filter(s=>s.got).length;if(count<2){p.x=levels[li].world-145;p.atGate=false;say(`🔒 Cổng khóa! Cần 2 ngôi sao. Hiện có ${count}.`);}}}}
 function update(dt){if(mode==='transition'){transitionTimer-=dt/60;if(transitionTimer<=0){mode='play';loadLevel(li+1);}return;}if(mode!=='play')return;
 if(power.wings){ammoTimer-=dt/60;if(ammoTimer<=0){ammoTimer=4;if(ammo<8){ammo++;updateHud();}}}
-for(const p of players){player=p;if(!movePlayer(p,dt))return;}
+for(const p of players){player=p;if(p.remote){remoteStep(p,dt);continue;}if(!movePlayer(p,dt))return;}
 robots.forEach(e=>{if(!e.alive)return;e.x+=e.dir*e.speed*dt;if(e.x<e.min||e.x+40>e.max)e.dir*=-1;});lasers.forEach(b=>{b.x+=b.dir*b.speed*dt;if(b.x<b.min||b.x+b.w>b.max)b.dir*=-1;});
 updateEnemies(dt);
 shots.forEach(s=>{s.x+=s.vx*dt;s.life-=dt;if(s.life>0&&hitTargets(s)&&!power.pierce)s.life=0;robots.forEach(e=>{if(e.alive&&Math.abs(s.x-(e.x+20))<27&&Math.abs(s.y-(e.y+20))<28){e.alive=false;if(!power.pierce)s.life=0;score+=100;updateHud();say('✨ Robot đã được vô hiệu hóa! +100 điểm');}});});
@@ -258,11 +324,183 @@ shots=shots.filter(s=>s.life>0&&s.x>-20&&s.x<levels[li].world+20);
 for(const p of players){if(mode!=='play')return;player=p;interact(p);if(mode!=='play')return;}
 if(!levels[li].boss){const n=players.filter(q=>q.atGate).length;if(n===players.length){mode='transition';transitionTimer=1.1;transTitle='🎉 QUA MÀN!';transSub='Chuẩn bị cho thử thách tiếp theo...';}else if(n>0&&!gateWait){gateWait=true;say('⏳ Đã tới cổng! Chờ đồng đội cùng vào trường.');}else if(n===0)gateWait=false;}
 const lead=Math.max(...players.map(q=>q.x));camera=Math.max(0,Math.min(levels[li].world-W,lead-W*.35));players.forEach(q=>{q.x=Math.max(q.x,camera);});}
-function loop(t){const dt=last?Math.min((t-last)/16.67,2):1;last=t;update(dt);draw();raf=requestAnimationFrame(loop);}
+function loop(t){const dt=last?Math.min((t-last)/16.67,2):1;last=t;update(dt);netTick(dt);draw();raf=requestAnimationFrame(loop);}
 function keyDown(e){const allowed=['KeyC','ArrowLeft','ArrowRight','ArrowUp','Space','KeyA','KeyD','KeyW','KeyX','KeyZ','KeyR','KeyF','KeyG','Enter','Slash','KeyL'];if(!allowed.includes(e.code))return;if(!twoP&&['KeyF','KeyG','Enter','Slash','KeyL'].includes(e.code))return;e.preventDefault();if(e.code==='KeyR'){if(!e.repeat)reset();return;}if(e.code==='KeyC'){if(mode==='gameover'&&!twoP)retry();return;}if(!e.repeat)players.forEach(p=>{if(p.k.jump.includes(e.code))p.jq=true;if(p.k.shoot.includes(e.code))p.sq=true;});keys[e.code]=true;}
 function keyUp(e){keys[e.code]=false;}
 function retry(){players.forEach(q=>q.lives=D.lives);mode='play';ammo=Math.max(ammo,12);loadLevel(li);canvas.focus();}
-function reset(){if(raf)cancelAnimationFrame(raf);for(const k in keys)keys[k]=false;D=DIFF[$('diff').value];twoP=$('pc').value==='2';$('coopinfo').style.display=twoP?'block':'none';const first=+$('start').value;score=0;hasGun=first>0;ammo=first>0?12:0;power={wings:first>5,shield:first>8,pierce:first>8};const lv=Math.min(Math.min(D.lives+(first>5?2:0),9)+(first>8?1:0),9);players=(twoP?[0,1]:[0]).map(i=>newPlayer(i,twoP?2:1,lv));player=players[0];ammoTimer=0;transTitle='🎉 QUA MÀN!';transSub='Chuẩn bị cho thử thách tiếp theo...';mode='play';last=0;loadLevel(first);raf=requestAnimationFrame(loop);canvas.focus();}
+function doReset(){if(raf)cancelAnimationFrame(raf);for(const k in keys)keys[k]=false;D=DIFF[$('diff').value];const pcv=$('pc').value;$('lobby').style.display=(pcv==='3'&&!Net.started)?'flex':'none';if(pcv!=='3'&&(Net.rm||Net.started))leaveRoom();const online=pcv==='3'&&Net.started;twoP=pcv==='2'||pcv==='3';$('coopinfo').style.display=pcv==='2'?'block':'none';const first=+$('start').value;score=0;hasGun=first>0;ammo=first>0?12:0;power={wings:first>5,shield:first>8,pierce:first>8};const lv=Math.min(Math.min(D.lives+(first>5?2:0),9)+(first>8?1:0),9);players=(twoP?[0,1]:[0]).map(i=>newPlayer(i,twoP&&!online?2:1,lv));if(online){Net.me=Net.role==='host'?0:1;players[1-Net.me].remote=true;Net.tgt=null;Net.cntShot=0;}player=players[0];ammoTimer=0;transTitle='🎉 QUA MÀN!';transSub='Chuẩn bị cho thử thách tiếp theo...';mode='play';if(menuOpen||(pcv==='3'&&!Net.started))mode='wait';last=0;loadLevel(first);raf=requestAnimationFrame(loop);canvas.focus();}
+
+/* ================= ONLINE 2 NGƯỜI (Firebase Realtime Database, giống Neon Galaxy) ================= */
+var FIREBASE_CONFIG={apiKey:'AIzaSyD3hT273CawvQGlKMSHNbvhKzlqh9V_F2k',authDomain:'minigame-70bef.firebaseapp.com',databaseURL:'https://minigame-70bef-default-rtdb.asia-southeast1.firebasedatabase.app',projectId:'minigame-70bef',storageBucket:'minigame-70bef.firebasestorage.app',messagingSenderId:'854059498552',appId:'1:854059498552:web:84a9acbaec675f80b2bacd'};
+function noop(){}
+var FB={db:null,uid:null,initP:null};
+var menuOpen=true;var Net={rm:null,code:'',role:'',unsub:null,started:false,me:0,tgt:null,lastGo:'',lastPs:'',lastSh:'',lastSn:'',partnerSeen:false,cntShot:0,tPs:0,tSn:0};
+const ROOM_PREFIX='SA';
+function loadScript(src){return new Promise(function(res,rej){var el=document.createElement('script');el.src=src;el.onload=res;el.onerror=function(){rej(new Error('load'))};document.head.appendChild(el)})}
+function fbInit(){
+  if(FB.initP)return FB.initP;
+  FB.initP=(async function(){
+    if(!window.firebase){var base='https://www.gstatic.com/firebasejs/10.12.2/';await loadScript(base+'firebase-app-compat.js');await loadScript(base+'firebase-auth-compat.js');await loadScript(base+'firebase-database-compat.js');}
+    if(!firebase.apps.length)firebase.initializeApp(FIREBASE_CONFIG);
+    FB.db=firebase.database();var auth=firebase.auth();
+    try{await auth.setPersistence(firebase.auth.Auth.Persistence.SESSION)}catch(e){}
+    var u=auth.currentUser;
+    if(!u)u=await new Promise(function(res){var off=auth.onAuthStateChanged(function(x){off();res(x)})});
+    if(!u)u=(await auth.signInAnonymously()).user;
+    FB.uid=u.uid;
+  })();
+  FB.initP.catch(function(){FB.initP=null});
+  return FB.initP;
+}
+function fbErr(e){var c=(e&&(e.code||e.message))||'';
+  if(c==='load')return 'Không tải được dịch vụ online. Hãy kiểm tra kết nối mạng.';
+  if(/operation-not-allowed|admin-restricted/.test(c))return 'Firebase chưa bật đăng nhập Ẩn danh (Authentication > Sign-in method > Anonymous).';
+  if(/PERMISSION_DENIED|permission/i.test(c))return 'Firebase từ chối quyền truy cập. Hãy kiểm tra Rules của nhánh nv (nv/rooms).';
+  return 'Không kết nối được phòng chơi. Hãy kiểm tra mạng rồi thử lại.';}
+function fbChannel(code){
+  return new Promise(function(resolve,reject){
+    var ref=FB.db.ref('nv/rooms/'+ROOM_PREFIX+code),meRef=ref.child(FB.uid),connRef=FB.db.ref('.info/connected');
+    var mine={},peers=[],cbs=[],closed=false,first=true,armed=false;
+    var timer=setTimeout(function(){if(first){first=false;ref.off('value',vh);reject(new Error('timeout'))}},9000);
+    function emit(){cbs.slice().forEach(function(f){try{f()}catch(e){}})}
+    var vh=ref.on('value',function(sn){
+      var v=sn.val()||{};
+      peers=Object.keys(v).map(function(k){return {id:k,isMe:k===FB.uid,presence:v[k]||{}}});
+      if(first){first=false;clearTimeout(timer);resolve(ch)}else emit();
+    },function(err){if(first){first=false;clearTimeout(timer);reject(err)}});
+    var chh=connRef.on('value',function(sn){if(sn.val()===true&&!closed&&Object.keys(mine).length){meRef.onDisconnect().remove();meRef.set(mine).catch(noop);armed=true}});
+    var ch={
+      peers:function(){return peers},
+      presence:function(patch){var clean={};
+        Object.keys(patch).forEach(function(k){var v=patch[k];if(v===undefined||v===null){delete mine[k];clean[k]=null}else{mine[k]=v;clean[k]=v}});
+        if(!armed){meRef.onDisconnect().remove();armed=true}
+        return meRef.update(clean);},
+      onPeers:function(cb){cbs.push(cb);setTimeout(cb,0);return function(){cbs=cbs.filter(function(x){return x!==cb})}},
+      leave:function(){closed=true;cbs=[];try{ref.off('value',vh);connRef.off('value',chh);meRef.onDisconnect().cancel();meRef.remove().catch(noop)}catch(e){}}
+    };
+  });
+}
+function others(){return Net.rm?Net.rm.peers().filter(function(p){return !p.isMe}):[]}
+function partnerPeer(){return others().filter(function(p){return p.presence&&p.presence.role})[0]||null}
+function setPresence(o){if(Net.rm)Net.rm.presence(o).catch(noop)}
+function lobbyMsg(t,err){var s=$('lobbyStatus');s.textContent=t;s.style.color=err?'#ff9aa8':'#9ff7f0'}
+function genCode(){var A='ABCDEFGHJKMNPQRSTUVWXYZ23456789',s='';for(var i=0;i<5;i++)s+=A[Math.floor(Math.random()*A.length)];return s}
+function lobbyUI(inRoom){$('btnCreate').disabled=inRoom;$('btnJoin').disabled=inRoom;$('codeIn').disabled=inRoom;
+  if(!inRoom){$('codeWrap').style.display='none';$('btnStartDuo').style.display='none';}}
+function leaveRoom(){
+  if(Net.unsub){try{Net.unsub()}catch(e){}Net.unsub=null}
+  if(Net.rm){try{Net.rm.leave()}catch(e){}Net.rm=null}
+  Net.code='';Net.role='';Net.started=false;Net.tgt=null;Net.partnerSeen=false;Net.lastGo=Net.lastPs=Net.lastSh=Net.lastSn='';
+  lobbyUI(false);lobbyMsg('Chưa vào phòng.');
+}
+async function doCreate(){
+  $('btnCreate').disabled=true;lobbyMsg('Đang tạo phòng…');
+  try{
+    await fbInit();leaveRoom();var ok=false;
+    for(var a=0;a<3&&!ok;a++){
+      var code=genCode(),ch=await fbChannel(code);
+      if(ch.peers().some(function(p){return !p.isMe&&p.presence&&p.presence.role})){try{ch.leave()}catch(e){}continue}
+      Net.rm=ch;Net.code=code;Net.role='host';
+      await ch.presence({role:'host',a:0});
+      Net.unsub=ch.onPeers(onNetPeers);ok=true;
+    }
+    if(!ok)throw new Error('code');
+    $('codeShow').textContent=Net.code;$('codeWrap').style.display='block';$('btnStartDuo').style.display='block';$('btnStartDuo').disabled=!partnerPeer();lobbyUI(true);$('btnStartDuo').style.display='block';$('codeWrap').style.display='block';
+    lobbyMsg('Đang chờ đồng đội nhập mã '+Net.code+'…');
+  }catch(e){leaveRoom();lobbyMsg(fbErr(e),true)}
+}
+async function doJoin(){
+  var code=$('codeIn').value.trim().toUpperCase().replace(/[^A-Z0-9]/g,'');
+  if(code.length<4){lobbyMsg('Mã phòng gồm 5 ký tự.',true);return}
+  $('btnJoin').disabled=true;lobbyMsg('Đang vào phòng…');
+  try{
+    await fbInit();leaveRoom();
+    var ch=await fbChannel(code),pl=ch.peers().filter(function(p){return !p.isMe&&p.presence&&p.presence.role});
+    if(!pl.some(function(p){return p.presence.role==='host'})){try{ch.leave()}catch(e){}lobbyMsg('Không thấy phòng '+code+'. Kiểm tra mã và chắc chắn chủ phòng đã tạo phòng, vẫn đang mở game.',true);$('btnJoin').disabled=false;return}
+    if(pl.length>1||pl.some(function(p){return p.presence.role==='guest'})){try{ch.leave()}catch(e){}lobbyMsg('Phòng '+code+' đã đủ 2 người.',true);$('btnJoin').disabled=false;return}
+    Net.rm=ch;Net.code=code;Net.role='guest';
+    await ch.presence({role:'guest',a:0});
+    Net.unsub=ch.onPeers(onNetPeers);lobbyUI(true);
+  }catch(e){leaveRoom();lobbyMsg(fbErr(e),true);$('btnJoin').disabled=false}
+}
+function doStartDuo(){
+  if(!Net.rm||!partnerPeer()||Net.role!=='host')return;
+  sendGo();Net.started=true;doReset();
+}
+function sendGo(){var g=JSON.stringify({t:Date.now(),df:$('diff').value,st:$('start').value});Net.lastGo=g;setPresence({go:g})}
+function onNetPeers(){
+  if(!Net.rm)return;
+  var pr=partnerPeer();
+  if(!pr){
+    if(Net.started&&Net.partnerSeen){Net.partnerSeen=false;mode='left';$('status').textContent='🔌 Đồng đội đã rời phòng';}
+    else if(!Net.started){
+      if(Net.role==='guest')lobbyMsg('Chủ phòng đã rời phòng.',true);
+      else{$('btnStartDuo').disabled=true;lobbyMsg('Đang chờ đồng đội nhập mã '+Net.code+'…');}
+    }
+    return;
+  }
+  Net.partnerSeen=true;var P=pr.presence;
+  if(!Net.started){
+    if(Net.role==='host'){$('btnStartDuo').disabled=false;lobbyMsg('Đồng đội đã vào phòng. Nhấn Bắt đầu!');}
+    else lobbyMsg('Đã vào phòng '+Net.code+'. Chờ chủ phòng bắt đầu…');
+  }
+  if(Net.role==='guest'&&P.go&&P.go!==Net.lastGo){
+    Net.lastGo=P.go;var g={};try{g=JSON.parse(P.go)}catch(e){}
+    $('diff').value=g.df||'normal';$('start').value=g.st||'0';Net.started=true;doReset();
+  }
+  if(!Net.started)return;
+  if(P.ps&&P.ps!==Net.lastPs){Net.lastPs=P.ps;try{Net.tgt=JSON.parse(P.ps)}catch(e){}}
+  if(P.sh&&P.sh!==Net.lastSh){Net.lastSh=P.sh;try{remoteFire(JSON.parse(P.sh))}catch(e){}}
+  if(Net.role==='guest'&&P.sn&&P.sn!==Net.lastSn){Net.lastSn=P.sn;try{applySnap(JSON.parse(P.sn))}catch(e){}}
+}
+function sendShot(p){Net.cntShot++;setPresence({sh:JSON.stringify({n:Net.cntShot,x:Math.round(p.x),y:Math.round(p.y),f:p.face})})}
+function remoteFire(m){const q=players[1-Net.me];if(!q)return;shots.push({x:m.x+17+m.f*29,y:m.y+26,vx:m.f*12,life:90,hit:new Set()});ammo=Math.max(0,ammo-1);q.shT=.32;updateHud();}
+function remoteStep(p,dt){
+  const t=Net.tgt;if(!t||t.L!==li){p.atGate=false;return;}
+  if(Math.abs(t.x-p.x)>260||Math.abs(t.y-p.y)>260){p.x=t.x;p.y=t.y;}else{p.x+=(t.x-p.x)*.45;p.y+=(t.y-p.y)*.45;}
+  p.vx=t.vx;p.vy=t.vy;p.face=t.f;p.ground=!!t.g;p.inv=t.i;p.atGate=!!t.a;
+  if(p.lives!==t.l){p.lives=t.l;updateHud();}
+}
+function netTick(dt){
+  if(!Net.started||!Net.rm)return;
+  const me=players[Net.me],q=players[1-Net.me];if(!me||!q)return;
+  if(mode==='play'&&Net.tgt&&Net.tgt.L===li&&Net.tgt.l<=0){q.lives=0;mode='gameover';$('status').textContent='💫 Hết mạng';say('💀 P'+(q.id+1)+' đã hết mạng! Cả đội thua.'+(Net.role==='host'?' Nhấn R để chơi lại.':' Chờ chủ phòng nhấn R.'));updateHud();}
+  Net.tPs-=dt/60;
+  if(Net.tPs<=0){Net.tPs=.07;setPresence({ps:JSON.stringify({L:li,x:+me.x.toFixed(1),y:+me.y.toFixed(1),vx:+me.vx.toFixed(2),vy:+me.vy.toFixed(2),f:me.face,g:me.ground?1:0,i:+me.inv.toFixed(2),l:me.lives,a:me.atGate?1:0})})}
+  if(Net.role==='host'){Net.tSn-=dt/60;if(Net.tSn<=0){Net.tSn=.12;
+    const s={L:li,m:mode,tt:transitionTimer,ttl:transTitle,tsb:transSub,sc:score,am:ammo,hg:hasGun,pw:power,cg:cage,rb:robots,ls:lasers,gn:gunners,dr:drones,fo:foe,wv:waves,bs:boss,
+      sh:shots.map(x=>({x:x.x,y:x.y,vx:x.vx,life:x.life})),st:stars.map(x=>x.got?1:0),bt:batteries.map(x=>x.got?1:0),ht:hearts.map(x=>x.got?1:0),ck:checkpoint?checkpoint.on?1:0:0};
+    setPresence({sn:JSON.stringify(s)});}}
+}
+function applySnap(s){
+  if(s.L!==li){loadLevel(s.L);if(mode!=='gameover')mode='play';}
+  score=s.sc;ammo=s.am;hasGun=s.hg;power=s.pw;cage=s.cg;robots=s.rb;lasers=s.ls;gunners=s.gn;drones=s.dr;foe=s.fo;waves=s.wv;boss=s.bs;
+  shots=s.sh.map(x=>({x:x.x,y:x.y,vx:x.vx,life:x.life,hit:new Set()}));
+  stars.forEach((q,i)=>{if(s.st[i])q.got=true});batteries.forEach((q,i)=>{if(s.bt[i])q.got=true});hearts.forEach((q,i)=>{if(s.ht[i])q.got=true});
+  if(checkpoint&&s.ck)checkpoint.on=true;
+  if(s.m==='transition'&&mode==='play'){mode='transition';transitionTimer=s.tt;transTitle=s.ttl;transSub=s.tsb;}
+  else if(s.m==='win'&&mode!=='win')mode='win';
+  updateHud();
+}
+function reset(){
+  const online=$('pc').value==='3';
+  if(online&&Net.started){
+    if(Net.role==='guest'){say('Chỉ chủ phòng mới bấm chơi lại được (nhấn R trên máy chủ phòng).');canvas.focus();return;}
+    sendGo();
+  }
+  doReset();
+}
+$('btnCreate').addEventListener('click',doCreate);$('btnJoin').addEventListener('click',doJoin);$('btnStartDuo').addEventListener('click',doStartDuo);$('btnLobbyBack').addEventListener('click',showMenu);
+function showMenu(){leaveRoom();menuOpen=true;$('pc').value='1';$('lobby').style.display='none';$('menu').style.display='flex';doReset();}
+function pick(v){menuOpen=false;$('menu').style.display='none';$('pc').value=v;reset();}
+$('btnM1').addEventListener('click',function(){pick('1')});$('btnM2').addEventListener('click',function(){pick('2')});$('btnM3').addEventListener('click',function(){pick('3')});
+$('btnMenu').addEventListener('click',function(){if(Net.started&&!confirm('Rời phòng online và về menu?'))return;showMenu();});
+
+$('btnCopy').addEventListener('click',function(){try{navigator.clipboard.writeText(Net.code).then(function(){$('btnCopy').textContent='Đã sao chép ✓'},noop)}catch(e){}setTimeout(function(){$('btnCopy').textContent='Sao chép mã'},1600)});
+$('btnInfo').addEventListener('click',function(){var h=$('lobbyHint');h.hidden=!h.hidden;this.setAttribute('aria-expanded',String(!h.hidden))});
+$('codeIn').addEventListener('keydown',function(e){e.stopPropagation();if(e.key==='Enter')doJoin()});$('codeIn').addEventListener('keyup',function(e){e.stopPropagation()});
+window.addEventListener('beforeunload',function(){try{if(Net.rm)Net.rm.leave()}catch(e){}});
+
 $('diff').addEventListener('change',reset);$('start').addEventListener('change',reset);$('pc').addEventListener('change',reset);
 window.addEventListener('keydown',keyDown);window.addEventListener('keyup',keyUp);window.addEventListener('blur',()=>{for(const k in keys)keys[k]=false;});canvas.addEventListener('pointerdown',()=>canvas.focus());$('restart').addEventListener('click',reset);reset();
 })();
